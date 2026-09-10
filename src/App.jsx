@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import { profile } from './data/profile'
 import { mobileProjects, projects, pythonProjects } from './data/projects'
 
-const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Contact']
+const navItems = ['Home', 'About', 'Skills', 'Education', 'Projects', 'Experience', 'Contact']
 const filters = ['All', 'Web', 'Mobile', 'Python', 'Full Stack']
 
 const skillGroups = [
@@ -48,13 +48,34 @@ const buildCards = [
   },
 ]
 
-const tools = ['Git', 'GitHub', 'VS Code', 'SQL', 'SQLite']
+const tools = [
+  'Git',
+  'GitHub',
+  'VS Code',
+  'SQL',
+  'MySQL',
+  'SQLite',
+  'Firebase',
+  'React',
+  'Flutter',
+  'Java',
+  'Kotlin',
+]
+
+const educationProfile = {
+  institution: 'KIET University',
+  degree: 'Bachelor of Science in Computer Science',
+  status: 'Final-year student',
+  cgpa: '3.0',
+  strengths: ['Strong grades across multiple core courses', 'Consistent academic performance', 'Practical software development focus'],
+}
 
 const experienceEntries = [
   {
     company: 'Ingenuity Production',
     role: 'Full Stack Developer Intern',
     period: 'Web Development',
+    certificateImagePath: 'certificates/ingenuity-production-internship-certificate-exact.png',
     description:
       'Worked on web-based projects with a focus on full stack development, user-facing features, and practical application logic.',
     highlights: [
@@ -64,9 +85,10 @@ const experienceEntries = [
     ],
   },
   {
-    company: 'Web Era',
+    company: 'WebEra Solutions',
     role: 'Front-End Developer Intern',
     period: 'Remote',
+    certificateImagePath: 'certificates/webera-solutions-internship-certificate.jpeg',
     description:
       'Contributed to front-end development tasks with emphasis on responsive interfaces and interactive web experiences.',
     highlights: [
@@ -79,6 +101,7 @@ const experienceEntries = [
     company: 'Neuro Five',
     role: 'Front-End Developer Intern',
     period: 'Remote',
+    certificateImagePath: 'certificates/neurofive-internship-certificate.png',
     description:
       'Worked on frontend-focused development tasks, improving interface quality and delivering practical web solutions.',
     highlights: [
@@ -91,6 +114,7 @@ const experienceEntries = [
     company: 'DecodeLabs',
     role: 'AI Internship',
     period: 'Online / Remote',
+    certificateImagePath: 'certificates/decodelabs-internship-certificate.png',
     description:
       'Completed an AI-focused internship with exposure to practical AI learning, problem solving, and application-oriented development work.',
     highlights: [
@@ -103,7 +127,9 @@ const experienceEntries = [
 
 function App() {
   const [activeFilter, setActiveFilter] = useState('All')
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 })
+  const [certificatePreview, setCertificatePreview] = useState(null)
+  const cursorRingRef = useRef(null)
+  const cursorDotRef = useRef(null)
   const cvUrl = `${import.meta.env.BASE_URL}cv.pdf`
   const emailSubject = 'Project Collaboration Inquiry'
   const emailBody = 'Hello Muhammad Asad,\n\nI would like to discuss a project or development opportunity with you.\n\nBest regards,'
@@ -117,7 +143,12 @@ function App() {
 
   useEffect(() => {
     const handlePointerMove = (event) => {
-      setCursorPos({ x: event.clientX, y: event.clientY })
+      if (cursorRingRef.current) {
+        cursorRingRef.current.style.transform = `translate3d(${event.clientX - 17}px, ${event.clientY - 17}px, 0)`
+      }
+      if (cursorDotRef.current) {
+        cursorDotRef.current.style.transform = `translate3d(${event.clientX - 3}px, ${event.clientY - 3}px, 0)`
+      }
     }
 
     window.addEventListener('pointermove', handlePointerMove)
@@ -137,18 +168,14 @@ function App() {
   }, [activeFilter])
 
   return (
-    <div
-      className="portfolio-shell"
-      style={{
-        '--cursor-x': `${cursorPos.x}px`,
-        '--cursor-y': `${cursorPos.y}px`,
-      }}
-    >
-      <div className="cursor-ring" aria-hidden="true" />
-      <div className="cursor-dot" aria-hidden="true" />
+    <div className="portfolio-shell">
+      <div ref={cursorRingRef} className="cursor-ring" aria-hidden="true" />
+      <div ref={cursorDotRef} className="cursor-dot" aria-hidden="true" />
 
       <div className="video-background" aria-hidden="true">
         <video src="https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080.mp4" autoPlay muted loop playsInline />
+        <div className="tech-grid" />
+        <div className="tech-scanline" />
         <div className="video-overlay" />
       </div>
 
@@ -310,6 +337,49 @@ function App() {
           </div>
         </section>
 
+        <section id="education" className="container section-block education-section">
+          <div className="section-heading reveal-up">
+            <p className="eyebrow">Education</p>
+            <h3>Academic Profile</h3>
+          </div>
+
+          <div className="education-layout">
+            <article className="education-card education-primary glass-card reveal-up">
+              <span className="education-label">Current Degree</span>
+              <h4>{educationProfile.degree}</h4>
+              <p className="education-institution">{educationProfile.institution}</p>
+              <p className="education-status">{educationProfile.status}</p>
+              <div className="education-metric">
+                <span>CGPA</span>
+                <strong>{educationProfile.cgpa}</strong>
+              </div>
+            </article>
+
+            <article className="education-card glass-card reveal-up delay-1">
+              <span className="education-label">Academic Highlights</span>
+              <ul className="education-list">
+                {educationProfile.strengths.map((strength) => (
+                  <li key={strength}>{strength}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+
+          <div className="education-tools glass-card reveal-up delay-2">
+            <div>
+              <span className="education-label">Technical Toolkit</span>
+              <h4>Tools, Databases & Frameworks</h4>
+            </div>
+            <div className="tech-list compact-list">
+              {tools.map((tool) => (
+                <span key={tool} className="tech-pill">
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="projects" className="container section-block">
           <div className="section-heading project-header reveal-up">
             <div>
@@ -438,6 +508,19 @@ function App() {
                     <li key={highlight}>{highlight}</li>
                   ))}
                 </ul>
+                {item.certificateImagePath && (
+                  <div className="certificate-link">
+                    <button
+                      type="button"
+                      onClick={() => setCertificatePreview({
+                        company: item.company,
+                        url: `${import.meta.env.BASE_URL}${item.certificateImagePath}`,
+                      })}
+                    >
+                      View Certificate
+                    </button>
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -495,6 +578,23 @@ function App() {
           </div>
         </section>
       </main>
+
+      {certificatePreview && (
+        <div className="certificate-modal" role="presentation" onClick={() => setCertificatePreview(null)}>
+          <div className="certificate-modal-content" role="dialog" aria-modal="true" aria-label={`${certificatePreview.company} certificate`} onClick={(event) => event.stopPropagation()}>
+            <div className="certificate-modal-header">
+              <h4>{certificatePreview.company} Certificate</h4>
+              <button type="button" aria-label="Close certificate preview" onClick={() => setCertificatePreview(null)}>
+                Close
+              </button>
+            </div>
+            <img src={certificatePreview.url} alt={`${certificatePreview.company} certificate`} />
+            <a className="certificate-open-link" href={certificatePreview.url} target="_blank" rel="noreferrer">
+              Open in New Tab
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

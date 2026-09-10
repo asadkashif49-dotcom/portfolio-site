@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790">
+  <rect width="1120" height="790" fill="#fff"/>
+  <rect x="24" y="24" width="1072" height="742" fill="none" stroke="#ed6a35" stroke-width="2"/>
+  <image href="ingenuity-logo.png" x="496" y="42" width="128" height="108" preserveAspectRatio="xMidYMid meet"/>
+  <text x="560" y="184" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#111827">INTERNSHIP CERTIFICATE</text>
+  <text x="560" y="211" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="2" fill="#ed6a35">AWARDED FOR SUCCESSFUL COMPLETION OF INTERNSHIP</text>
+  <line x1="62" y1="232" x2="1058" y2="232" stroke="#ed6a35" stroke-width="2"/>
+  <text x="560" y="270" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-style="italic" fill="#ed6a35">This certificate is proudly presented to</text>
+  <text x="560" y="337" text-anchor="middle" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#111827">Muhammad Asad</text>
+  <text x="560" y="393" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#111827">son of Mr. Kashif Latif, bearing Student ID 15806, a student of KIET University,</text>
+  <text x="560" y="421" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#111827">North Nazimabad Campus (Fall 2023 session), for successfully completing his internship as a</text>
+  <text x="560" y="449" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#ed6a35" font-weight="700">Full-Stack Web Developer</text>
+  <text x="560" y="477" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#111827">at Ingenuity Productions/Technologies, from 2 June 2025 to 2 September 2025.</text>
+  <text x="560" y="531" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#111827">Throughout this period, he demonstrated dedication, professionalism, and a keen interest in learning and</text>
+  <text x="560" y="557" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#111827">applying full-stack web development technologies. We appreciate his contributions to the organization and wish</text>
+  <text x="560" y="583" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#111827">him continued success in his academic and professional career.</text>
+  <line x1="160" y1="654" x2="448" y2="654" stroke="#9ca3af" stroke-width="1"/>
+  <line x1="672" y1="654" x2="960" y2="654" stroke="#9ca3af" stroke-width="1"/>
+  <text x="304" y="678" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">For Ingenuity Productions/Technologies</text>
+  <text x="816" y="678" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#111827">Date of Issue</text>
+  <text x="560" y="727" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">Studios: A-36, Block C, Gulshan-e-Jamal, Rashid Minhas Road, Karachi, Sindh | 4A Shahrah-e-Faisal, PECHS Extension, Karachi</text>
+  <text x="560" y="744" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6b7280">0213 4688681 | 0213 4545666 | info@ingenuity-productions.com</text>
+</svg>

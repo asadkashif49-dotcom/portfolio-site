@@ -26,11 +26,7 @@ body {
   min-height: 100vh;
   background: #040d16;
   color: #edf6ff;
-  cursor: none;
-}
-
-body * {
-  cursor: none;
+  cursor: default;
 }
 
 #root {
@@ -42,7 +38,7 @@ button,
 input,
 textarea,
 select {
-  cursor: none;
+  cursor: pointer;
 }
 
 img,

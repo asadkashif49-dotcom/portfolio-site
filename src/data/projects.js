@@ -187,7 +187,7 @@ export const mobileProjects = [
     title: 'Doctor Appointment Booking App',
     description:
       'An Android doctor appointment booking application developed during the Ingenuity Production Full Stack Web Development Internship.',
-    image: `${import.meta.env.BASE_URL}mad-project-report-cover.png`,
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85',
     technologies: ['Android', 'APK', 'Mobile Development'],
     categories: ['Mobile', 'Android'],
     features: ['Doctor appointment booking', 'Android application package', 'Installable APK preview'],
